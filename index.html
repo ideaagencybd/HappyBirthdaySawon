@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sawon! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8eef5 50%, #f5f7fa 100%);
+            min-height: 100vh;
+            color: #4a4a4a;
+            line-height: 1.7;
+        }
+
+        /* Lock Screen */
+        .lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1.2s ease, visibility 1.2s ease;
+        }
+
+        .lock-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .lock-container {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 55px 45px;
+            border-radius: 28px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 440px;
+            width: 88%;
+            animation: funBounce 3s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes funBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-2deg); }
+            75% { transform: translateY(-5px) rotate(2deg); }
+        }
+
+        .lock-icon {
+            font-size: 55px;
+            margin-bottom: 22px;
+            animation: wiggle 2s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .lock-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            color: #667eea;
+            margin-bottom: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .lock-question {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 28px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 16px 28px;
+            font-size: 17px;
+            border: 3px solid #e0e7ff;
+            border-radius: 50px;
+            outline: none;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.4s ease;
+            background: #fdfdfd;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .lock-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .lock-hint {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #888;
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+
+        .lock-error {
+            margin-top: 14px;
+            color: #e74c3c;
+            font-size: 13px;
+            opacity: 0;
+            transition: opacity 0.4s;
+            font-weight: 600;
+        }
+
+        .lock-error.show {
+            opacity: 1;
+        }
+
+        .lock-btn {
+            margin-top: 28px;
+            padding: 15px 52px;
+            font-size: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .lock-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 45px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        .main-content.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8eef5 40%, #f5f7fa 100%);
+        }
+
+        .floating-decorations {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 26px;
+            animation: crazyFloat 7s ease-in-out infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes crazyFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1); 
+                opacity: 0.5;
+            }
+            33% { 
+                transform: translateY(-30px) rotate(180deg) scale(1.1); 
+                opacity: 0.8;
+            }
+            66% { 
+                transform: translateY(-15px) rotate(360deg) scale(0.9); 
+                opacity: 0.6;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+            border-radius: 50%;
+            animation: sparkle 2.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+        }
+
+        .birthday-cake {
+            font-size: 95px;
+            margin-bottom: 25px;
+            animation: partyBounce 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.12));
+        }
+
+        @keyframes partyBounce {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            25% { transform: translateY(-18px) scale(1.08) rotate(-5deg); }
+            75% { transform: translateY(-8px) scale(1.03) rotate(5deg); }
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            color: #667eea;
+            margin-bottom: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            animation: rainbowGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes rainbowGlow {
+            from { 
+                text-shadow: 0 0 10px rgba(102, 126, 234, 0.3), 
+                         0 0 20px rgba(102, 126, 234, 0.2),
+                         2px 2px 4px rgba(0,0,0,0.1); 
+            }
+            to { 
+                text-shadow: 0 0 15px rgba(118, 75, 162, 0.4), 
+                         0 0 30px rgba(118, 75, 162, 0.3),
+                         3px 3px 6px rgba(0,0,0,0.15); 
+            }
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            color: #764ba2;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            font-style: italic;
+        }
+
+        .from-text {
+            font-size: 18px;
+            color: #666;
+            margin-top: 24px;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .from-text span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .date-badge {
+            margin-top: 30px;
+            padding: 13px 38px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #333;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            box-shadow: 0 10px 32px rgba(255, 215, 0, 0.35);
+            animation: celebratePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes celebratePulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.06) rotate(2deg); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 45px;
+            font-size: 22px;
+            color: #888;
+            animation: scrollBounce 2.2s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(14px); }
+        }
+
+        /* Message Section */
+        .message-section {
+            padding: 110px 20px;
+            background: white;
+            position: relative;
+        }
+
+        .message-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 54px;
+            color: #667eea;
+            margin-bottom: 55px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, #f0f4ff 0%, #fef5ff 100%);
+            padding: 55px 48px;
+            border-radius: 26px;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.12);
+            border: 2px solid #e8eeff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '🎉';
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            font-size: 70px;
+            opacity: 0.15;
+        }
+
+        .funny-message {
+            font-size: 17.5px;
+            line-height: 1.95;
+            color: #444;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.3px;
+        }
+
+        .funny-message p {
+            margin-bottom: 26px;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        .emoji-fun {
+            font-size: 22px;
+            vertical-align: middle;
+        }
+
+        .sarcastic {
+            color: #764ba2;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        /* Reasons Section */
+        .reasons-section {
+            padding: 110px 20px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+        }
+
+        .reasons-grid {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 55px;
+        }
+
+        .reason-card {
+            background: white;
+            padding: 40px 32px;
+            border-radius: 22px;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reason-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .reason-card:hover::after {
+            left: 100%;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+            border-color: #667eea;
+            box-shadow: 0 22px 55px rgba(102, 126, 234, 0.18);
+        }
+
+        .reason-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .reason-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            color: #667eea;
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .reason-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #666;
+            letter-spacing: 0.2px;
+        }
+
+        /* Photo Gallery */
+        .gallery-section {
+            padding: 110px 20px;
+            background: white;
+        }
+
+        .gallery-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 17px;
+            color: #666;
+            line-height: 1.9;
+            letter-spacing: 0.3px;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            box-shadow: 0 15px 42px rgba(0,0,0,0.12);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #e8eeff 0%, #f0e8ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:nth-child(odd) {
+            background: linear-gradient(135deg, #fff4e8 0%, #ffe8f0 100%);
+        }
+
+        .gallery-item:nth-child(3n) {
+            background: linear-gradient(135deg, #e8fff4 0%, #e8f4ff 100%);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.06) rotate(2deg);
+            box-shadow: 0 25px 60px rgba(102, 126, 234, 0.25);
+            z-index: 10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.12) rotate(2deg);
+        }
+
+        .gallery-placeholder {
+            text-align: center;
+            color: #aaa;
+            padding: 20px;
+        }
+
+        .gallery-placeholder-icon {
+            font-size: 56px;
+            margin-bottom: 14px;
+            opacity: 0.45;
+        }
+
+        .gallery-placeholder-text {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .photo-number {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255,255,255,0.95);
+            color: #667eea;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Wishes Section */
+        .wishes-section {
+            padding: 110px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wishes-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M40 40c0-11.046 8.954-20 20-20s20 8.954 20 20-8.954 20-20 20-20-8.954-20-20zm-40 0c0-11.046 8.954-20 20-20s20 8.954 20 20-8.954 20-20 20-20-8.954-20-20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .wishes-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .wishes-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            margin-bottom: 48px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .wish-item {
+            font-size: 20px;
+            margin: 22px 0;
+            padding: 20px 26px;
+            background: rgba(255,255,255,0.13);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            letter-spacing: 0.4px;
+            font-weight: 500;
+        }
+
+        .wish-item:hover {
+            background: rgba(255,255,255,0.22);
+            transform: translateX(12px) scale(1.02);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 65px 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .footer-heart {
+            font-size: 46px;
+            animation: heartbeat 1.8s ease-in-out infinite;
+            margin-bottom: 22px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+
+        .footer-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        .footer-subtext {
+            font-size: 16px;
+            opacity: 0.88;
+            letter-spacing: 0.5px;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 48px;
+            }
+            
+            .hero-subtitle {
+                font-size: 21px;
+            }
+            
+            .birthday-cake {
+                font-size: 72px;
+            }
+            
+            .section-title {
+                font-size: 38px;
+            }
+            
+            .funny-message {
+                font-size: 16px;
+            }
+            
+            .wishes-title {
+                font-size: 40px;
+            }
+            
+            .wish-item {
+                font-size: 17px;
+            }
+            
+            .lock-title {
+                font-size: 28px;
+            }
+            
+            .lock-question {
+                font-size: 16px;
+            }
+
+            .from-text {
+                font-size: 16px;
+            }
+
+            .from-text span {
+                font-size: 26px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.96);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 14px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 38px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.4s;
+            opacity: 0.9;
+        }
+
+        .lightbox-close:hover {
+            transform: rotate(90deg) scale(1.2);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lock Screen -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-container">
+            <div class="lock-icon">🤔</div>
+            <h1 class="lock-title">Birthday Alert! 🚨</h1>
+            <p class="lock-question">Who is your best cousin?</p>
+            <input type="text" class="lock-input" id="answerInput" placeholder="Type the name..." autocomplete="off">
+            <p class="lock-hint">💡 Hint: It's someone awesome (and happens to be your elder cousin sister)</p>
+            <p class="lock-error" id="errorMsg">Wrong answer! Think harder... 🧠</p>
+            <button class="lock-btn" onclick="checkAnswer()">Unlock The Magic ✨</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="floating-decorations" id="decorations"></div>
+            <div class="birthday-cake">🎂</div>
+            <h1 class="hero-title">Happy Birthday Sawon!</h1>
+            <p class="hero-subtitle">To One Of My Favorite Younger Cousins! 🎊</p>
+            <p class="from-text">With lots of love (and some playful teasing) from<br><span>Puja</span> 😎</p>
+            <div class="date-badge">🎉 April 9th - The Best Day Ever! 🎉</div>
+            <div class="scroll-indicator">↓ Scroll For More Awesomeness ↓</div>
+        </section>
+
+        <!-- Message Section -->
+        <section class="message-section">
+            <div class="message-container">
+                <h2 class="section-title">A Very Special Message 💌</h2>
+                <div class="message-card">
+                    <div class="funny-message">
+                        <p>
+                            Happy Birthday to one of my favorite cousins who was <span class="highlight">smart enough to pick the BEST possible day to be born</span> – the same day as ME! 🎉 I mean, honestly, what were the odds? You clearly have excellent taste in birthdays. <span class="emoji-fun">😏</span>
+                        </p>
+                        <p>
+                            Let's be real for a second here. Out of 365 days in a year, you chose THIS one. That's either <span class="sarcastic">incredibly lucky or suspiciously strategic</span>. I'm going to go with "you knew sharing a birthday with me would make you cooler by association." Smart move, little cousin. <span class="emoji-fun">💡</span>
+                        </p>
+                        <p>
+                            Now, here's the thing – you're younger than me, which makes you my "little" cousin. But don't worry, I won't hold that against you (much). In fact, I'll use it as an excuse to give you unsolicited life advice and pretend I'm wiser. Being your elder cousin sister comes with perks, you know! <span class="emoji-fun">👸‍♀️</span>
+                        </p>
+                        <p>
+                            But seriously though, having the same birthday as you is pretty cool. It means every year, when people are singing birthday songs and blowing out candles, there's someone else out there who gets it. Someone who understands the pressure of making a wish that MUST come true because you only get one shot per year. <span class="highlight">No pressure or anything.</span> <span class="emoji-fun">😅</span>
+                        </p>
+                        <p>
+                            So here's to another year of you being awesome, me being your cooler elder cousin sister, and both of us celebrating on the same day like the birthday twins we are! <span class="emoji-fun">🎂👯‍♂️</span>
+                        </p>
+                        <p style="margin-top: 30px; font-size: 19px;">
+                            <strong>P.S.</strong> You're welcome for being born first and setting such a high bar for birthday awesomeness. Try to keep up! 😜
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reasons Section -->
+        <section class="reasons-section">
+            <div style="max-width: 1080px; margin: 0 auto;">
+                <h2 class="section-title" style="text-align: center;">Why Sharing A Birthday With You Is Actually Pretty Cool</h2>
+                <div class="reasons-grid">
+                    <div class="reason-card">
+                        <span class="reason-icon">🎯</span>
+                        <h3 class="reason-title">You Have Excellent Timing</h3>
+                        <p class="reason-text">Seriously, out of all the days, you picked April 9th? That's not coincidence, that's destiny. Or really good planning by your past self. Either way, impressive!</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="reason-icon">👑</span>
+                        <h3 class="reason-title">You're Basically Birthday Royalty Now</h3>
+                        <p class="reason-text">Sharing a birthday with me automatically elevates your status. You're welcome for the upgrade to VIP birthday club membership!</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="reason-icon">🤝</span>
+                        <h3 class="reason-title">Built-In Birthday Buddy</h3>
+                        <p class="reason-text">Never celebrate alone again! When everyone forgets your birthday (which they won't, because how could they?), you've got backup. Me. Your favorite elder cousin sister. You're welcome.</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="reason-icon">⭐</span>
+                        <h3 class="reason-title">Double The Celebrations</h3>
+                        <p class="reason-text">Two cakes, two sets of wishes, double the attention (well, we can share). It's basically a birthday loophole and I'm here for it!</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="reason-icon">💪</span>
+                        <h3 class="reason-title">You're Growing Up To Be Awesome</h3>
+                        <p class="reason-text">I've watched you grow from a tiny human to... a slightly larger human who's actually pretty cool. Keep it up, kid. You're doing great!</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="reason-icon">🎁</span>
+                        <h3 class="reason-title">You Make Family Gatherings Better</h3>
+                        <p class="reason-text">Let's be honest, family events would be boring without you around to make them interesting. You bring the fun, the chaos, and the memes. Essential!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery -->
+        <section class="gallery-section">
+            <div class="gallery-container">
+                <h2 class="section-title" style="text-align: center;">My Little Bit Handsome Cousin 😎</h2>
+                <p class="gallery-intro">
+                    Look at this guy! Growing up way too fast (but still not as cool as me, obviously 😉). Here are some photos proving that yes, he is indeed a little bit handsome. Just a little bit. Don't let it go to your head, Sawon! 💅
+                </p>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="IMG_1095.JPG.jpeg" alt="Handsome Cousin 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="gallery-placeholder" style="display:none;">
+                            <div class="gallery-placeholder-icon">📸</div>
+                            <div class="gallery-placeholder-text">Photo 1</div>
+                        </div>
+                        <span class="photo-number">1</span>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="IMG_1096.JPG.jpeg" alt="Handsome Cousin 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="gallery-placeholder" style="display:none;">
+                            <div class="gallery-placeholder-icon">📸</div>
+                            <div class="gallery-placeholder-text">Photo 2</div>
+                        </div>
+                        <span class="photo-number">2</span>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="IMG_1097.JPG.jpeg" alt="Handsome Cousin 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="gallery-placeholder" style="display:none;">
+                            <div class="gallery-placeholder-icon">📸</div>
+                            <div class="gallery-placeholder-text">Photo 3</div>
+                        </div>
+                        <span class="photo-number">3</span>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="IMG_1098.JPG.jpeg" alt="Handsome Cousin 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="gallery-placeholder" style="display:none;">
+                            <div class="gallery-placeholder-icon">📸</div>
+                            <div class="gallery-placeholder-text">Photo 4</div>
+                        </div>
+                        <span class="photo-number">4</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes Section -->
+        <section class="wishes-section">
+            <div class="wishes-bg-pattern"></div>
+            <div class="wishes-content">
+                <h2 class="wishes-title">My Birthday Wishes For You 🌟</h2>
+                <div class="wish-item">💰 May you become rich enough to buy me expensive gifts</div>
+                <div class="wish-item">😎 May you stay cool but never cooler than me (rules are rules)</div>
+                <div class="wish-item">🧠 May you make smart decisions (like picking great birthdays)</div>
+                <div class="wish-item">🎂 May you always save me a piece of cake on our shared day</div>
+                <div class="wish-item">🚀 May you achieve everything you want (I'll take credit for inspiring you)</div>
+                <div class="wish-item">❤️ And may you always know you've got one of the best cousin sisters ever – ME!</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-heart">🎉</div>
+            <p class="footer-text">Happy Birthday, Sawon!</p>
+            <p class="footer-subtext">Made with ❤️ and lots of playful teasing by Puja | April 9th</p>
+            <p class="footer-subtext" style="margin-top: 14px; font-size: 14px; opacity: 0.78;">Here's to many more years of shared birthdays, inside jokes, and me being the cooler elder cousin sister! 👑</p>
+        </footer>
+
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Full size image">
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script>
+        // Lock Screen Functionality
+        function checkAnswer() {
+            const input = document.getElementById('answerInput');
+            const errorMsg = document.getElementById('errorMsg');
+            const answer = input.value.trim().toLowerCase();
+            
+            if (answer === 'puja') {
+                // Correct answer - unlock!
+                document.getElementById('lockScreen').classList.add('hidden');
+                setTimeout(() => {
+                    document.getElementById('mainContent').classList.add('show');
+                    startConfetti();
+                    createDecorations();
+                }, 600);
+            } else {
+                // Wrong answer
+                errorMsg.classList.add('show');
+                input.classList.add('shake');
+                input.style.borderColor = '#e74c3c';
+                
+                setTimeout(() => {
+                    input.classList.remove('shake');
+                }, 500);
+                
+                // Clear error after 3 seconds
+                setTimeout(() => {
+                    errorMsg.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('answerInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+
+        // Confetti Effect
+        function startConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const confettiPieces = [];
+            const colors = ['#667eea', '#764ba2', '#ffd700', '#ff6b6b', '#4ecdc4', '#ffe66d'];
+
+            for (let i = 0; i < 150; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 10 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 3 + 2,
+                    angle: Math.random() * 360,
+                    rotationSpeed: Math.random() * 10 - 5
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                confettiPieces.forEach(piece => {
+                    ctx.save();
+                    ctx.translate(piece.x, piece.y);
+                    ctx.rotate(piece.angle * Math.PI / 180);
+                    ctx.fillStyle = piece.color;
+                    ctx.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size);
+                    ctx.restore();
+
+                    piece.y += piece.speed;
+                    piece.angle += piece.rotationSpeed;
+
+                    if (piece.y > canvas.height) {
+                        piece.y = -20;
+                        piece.x = Math.random() * canvas.width;
+                    }
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            // Stop confetti after 15 seconds
+            setTimeout(() => {
+                canvas.style.opacity = '0';
+                setTimeout(() => {
+                    canvas.style.display = 'none';
+                }, 1500);
+            }, 15000);
+        }
+
+        // Floating Decorations
+        function createDecorations() {
+            const container = document.getElementById('decorations');
+            const emojis = ['🎈', '🎉', '🎊', '⭐', '✨', '🎁', '🥳', '👑', '🚀', '💫'];
+            
+            for (let i = 0; i < 20; i++) {
+                const decoration = document.createElement('div');
+                decoration.className = 'decoration';
+                decoration.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                decoration.style.left = Math.random() * 100 + '%';
+                decoration.style.top = Math.random() * 100 + '%';
+                decoration.style.animationDelay = Math.random() * 7 + 's';
+                decoration.style.fontSize = (Math.random() * 22 + 20) + 'px';
+                container.appendChild(decoration);
+            }
+
+            // Add sparkles
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2.5 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Lightbox functionality
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            if (img && img.src && !img.src.includes('your-image')) {
+                document.getElementById('lightboxImg').src = img.src;
+                document.getElementById('lightbox').classList.add('active');
+            }
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Resize handler for confetti
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confetti-canvas');
+            if (canvas) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        });
+    </script>
+
+</body>
+</html>
